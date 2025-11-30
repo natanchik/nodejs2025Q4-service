@@ -13,6 +13,17 @@ import { isValidUUID } from '../common/utils/uuid.util';
 export class AlbumsService {
   private albums: Map<string, Album> = new Map();
 
+  private tracksService: any;
+  private favoritesService: any;
+
+  setTracksService(tracksService: any): void {
+    this.tracksService = tracksService;
+  }
+
+  setFavoritesService(favoritesService: any): void {
+    this.favoritesService = favoritesService;
+  }
+
   findAll(): Album[] {
     return Array.from(this.albums.values());
   }
@@ -81,6 +92,14 @@ export class AlbumsService {
 
     if (!this.albums.has(id)) {
       throw new NotFoundException('Album not found');
+    }
+
+    if (this.tracksService) {
+      this.tracksService.deleteAlbumFromTracks(id);
+    }
+
+    if (this.favoritesService) {
+      this.favoritesService.removeFromFavorites('album', id);
     }
 
     this.albums.delete(id);

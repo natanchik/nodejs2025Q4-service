@@ -13,6 +13,12 @@ import { isValidUUID } from '../common/utils/uuid.util';
 export class TracksService {
   private tracks: Map<string, Track> = new Map();
 
+  private favoritesService: any;
+
+  setFavoritesService(favoritesService: any): void {
+    this.favoritesService = favoritesService;
+  }
+
   findAll(): Track[] {
     return Array.from(this.tracks.values());
   }
@@ -86,6 +92,10 @@ export class TracksService {
 
     if (!this.tracks.has(id)) {
       throw new NotFoundException('Track not found');
+    }
+
+    if (this.favoritesService) {
+      this.favoritesService.removeFromFavorites('track', id);
     }
 
     this.tracks.delete(id);
