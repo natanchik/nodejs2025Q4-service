@@ -47,7 +47,13 @@ export class ArtistsService {
   }
 
   create(createArtistDto: CreateArtistDto): Artist {
-    if (!createArtistDto.name) {
+    if (
+      !('name' in createArtistDto) ||
+      !(typeof createArtistDto.name === 'string') ||
+      !createArtistDto.name.trim() ||
+      !('grammy' in createArtistDto) ||
+      typeof createArtistDto.grammy !== 'boolean'
+    ) {
       throw new BadRequestException('Name is required');
     }
 
